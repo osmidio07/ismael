@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#f4f8ff">
 <title>Produção Doutrinária · Programação</title>
 <style>
 :root{color-scheme:light;--ink:#1d1d1f;--secondary:#62626a;--blue:#0066cc;--red:#c92532;--bg:#f5f5f7;--line:#e5e5ea}
@@ -50,25 +50,79 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 footer{font-size:13px;color:var(--secondary);text-align:center;margin-top:28px}
 @media(max-width:600px){main{padding-top:20px;padding-left:14px;padding-right:14px}header{margin-bottom:18px}.now{border-radius:24px;padding:23px 19px}.event{grid-template-columns:70px minmax(0,1fr);gap:14px;padding:17px 14px;border-radius:18px}.time strong{font-size:23px}.event h3{font-size:17px}.actions{font-size:14px}.section-title{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress span{transition:none}}
+/* Acabamento visual: azul profundo, branco e ícones lineares. */
+:root{--ink:#112747;--secondary:#536780;--blue:#075fce;--bg:#f3f7fd;--line:#e1eaf5;--red:#ca2638}
+body{background:radial-gradient(ellipse at 100% 0%,#e5efff 0%,transparent 38%),var(--bg);min-height:100vh}
+main{max-width:1080px}
+header{margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:7px;color:#285d99;font-weight:650;letter-spacing:-.01em}
+.brand-mark{display:grid;place-items:center;width:27px;height:27px;border:1px solid #d4e4f9;border-radius:9px;background:#fff;color:var(--blue)}
+.brand-mark svg{width:16px;height:16px}
+h1{color:#102e55}
+.date{font-weight:500}
+.clock{color:#164c8e;background:#ffffffc9;border:1px solid #dbe7f6;border-radius:19px;padding:10px 15px;box-shadow:0 4px 18px #143e7507}
+.clock small{display:flex;align-items:center;justify-content:flex-end;gap:4px;color:#536780}
+.clock small svg{width:12px;height:12px}
+.now{position:relative;overflow:hidden;border:1px solid #d9e6f8;background:linear-gradient(120deg,#fff 58%,#edf5ff);box-shadow:0 14px 44px #1d4e8a0b}
+.now[data-state="live"]{border:2px solid var(--red);background:linear-gradient(120deg,#fff 65%,#fff6f7);box-shadow:0 12px 38px #ca26380e}
+.now[data-state="live"] .dot{box-shadow:0 0 0 5px #ca263814;animation:live-pulse 2.4s ease-out infinite}
+@keyframes live-pulse{50%{box-shadow:0 0 0 9px #ca26380a}}
+.status{letter-spacing:-.01em}
+.current-item h2{color:#112b4d;max-width:900px}
+.current-item p{display:flex;align-items:center;gap:7px}
+.current-item p svg{width:16px;height:16px;color:var(--blue)}
+.now[data-state="live"] .current-item p svg{color:var(--red)}
+.progress{height:6px;background:#f8dfe3}
+.actions{margin:0 0 28px;gap:10px}
+.actions a,.actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;padding:10px 15px;font-size:14px}
+.actions button{background:#fff;border:1px solid #d7e5f8;box-shadow:0 3px 12px #123b7207}
+.actions button[hidden]{display:none}
+.actions a{background:#075fce;color:#fff;box-shadow:0 5px 15px #075fce25}
+.actions svg{width:17px;height:17px;flex:none}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.section-title{margin:0;color:#102e55}
+.section-head .count{font-size:12px;color:var(--secondary);font-weight:600;white-space:nowrap}
+.agenda{gap:9px}
+.event{grid-template-columns:112px 44px minmax(0,1fr);gap:16px;border:1px solid #e0e9f5;box-shadow:0 3px 15px #153e7305;padding:18px 23px;background:#fff}
+.event.is-live{border:2px solid var(--red);background:#fff;box-shadow:0 5px 20px #ca26380b}
+.event.is-past{background:#f9fbfe;border-color:#e5edf7}
+.event.is-past h3,.event.is-past .time strong{color:#536780}
+.event.is-past .event-icon{color:#637d9c;background:#eef3f9}
+.time strong{color:#14529b}
+.event-icon{width:42px;height:42px;border-radius:13px;background:#eaf3ff;color:#1263c5;display:grid;place-items:center;flex:none}
+.event-icon svg{width:22px;height:22px}
+.event.is-live .event-icon{background:#ffedf0;color:var(--red)}
+.event h3{font-weight:650;color:#163050}
+.sunday{display:flex;align-items:center;gap:16px;margin-top:23px;padding:21px 23px;background:linear-gradient(115deg,#fff,#edf5ff);border:1px solid #d9e6f8;border-radius:23px;box-shadow:0 6px 22px #173c7406}
+.sunday .event-icon{width:50px;height:50px;border-radius:15px;background:#dcecff;color:#075fce}
+.sunday .event-icon svg{width:26px;height:26px}
+.sunday .label{font-size:13px;font-weight:650;color:#386a9d;margin:0 0 3px}
+.sunday h2{font-size:21px;letter-spacing:-.035em;line-height:1.2;margin:0;color:#102e55}
+.sunday .detail{font-size:14px;color:var(--secondary);margin:5px 0 0}
+@media(max-width:600px){header{gap:9px}.brand{font-size:12px}.brand-mark{width:24px;height:24px}.clock{padding:9px 11px;border-radius:15px}.clock small{font-size:10px}.date{font-size:14px}.actions{margin-bottom:23px}.actions a,.actions button{font-size:13px;padding:10px 11px;gap:6px}.event{grid-template-columns:63px 34px minmax(0,1fr);gap:10px;padding:16px 12px;border-radius:17px}.event-icon{width:34px;height:34px;border-radius:10px}.event-icon svg{width:19px;height:19px}.time strong{font-size:22px}.time span{font-size:12px}.event h3{font-size:17px}.sunday{padding:18px 15px;gap:12px}.sunday h2{font-size:20px}}
+@media(max-width:350px){.actions a,.actions button{width:100%}.event{grid-template-columns:58px 28px minmax(0,1fr);gap:8px}.event-icon{width:28px;height:28px}.event-icon svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.now[data-state="live"] .dot{animation:none}}
+@media print{body{background:#fff}.actions,.clock{display:none}.event,.now,.sunday{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div><p class="brand">Produção Doutrinária · Goiânia</p><h1>Programação</h1><p class="date">Sábado, 5 de dezembro de 2026</p></div>
-  <div class="clock"><span id="clock">--:--</span><small>Hora local</small></div>
+  <div><p class="brand"><span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8M18.4 5.6l-2.8 2.8m-7.2 7.2-2.8 2.8"/></svg></span>Produção Doutrinária · Goiânia</p><h1>Programação</h1><p class="date">Sábado, 5 de dezembro de 2026</p></div>
+  <div class="clock"><span id="clock">--:--</span><small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hora local</small></div>
 </header>
 <section class="now" id="now" data-state="future">
   <div class="status"><span class="dot" aria-hidden="true"></span><span id="status">Próxima atividade</span></div>
   <div id="current" aria-live="polite"></div>
 </section>
 <div class="actions">
-  <button id="jump" type="button">Ir para a atividade ↓</button>
-  <a href="https://concafras.me/salasproducaohibrida" target="_blank" rel="noopener noreferrer">Acessar salas híbridas ↗</a>
+  <button id="jump" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg><span id="jump-label">Ir para a atividade</span></button>
+  <a href="https://concafras.me/salasproducaohibrida" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>Salas híbridas <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
 </div>
-<h2 class="section-title">Ao longo do dia</h2>
+<div class="section-head"><h2 class="section-title">Ao longo do dia</h2><span class="count">20 atividades</span></div>
 <div class="agenda" id="agenda"></div>
 <noscript>Ative o JavaScript para acompanhar os horários da programação.</noscript>
+<section class="sunday" aria-label="Programação de domingo"><div class="event-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8-1-15 2-15 9a6 6 0 0 0 6 6c7 0 10-7 9-15ZM4 21l11-11"/></svg></div><div><p class="label">Domingo, 6 de dezembro</p><h2>Confraternização na natureza</h2><p class="detail">A partir das 8h · Um momento de convivência e alegria.</p></div></section>
 <footer>Programa Concafras · Produção Doutrinária</footer>
 </main>
 <script>
@@ -95,10 +149,12 @@ const AGENDA = [
   ["21:30", "22:30", "Comissões de Trabalho — Irmão Áureo, Irmão Armando, Assessorias, Comissão de Inovação e Projetos e Comissões Executivas"],
   ["22:30", "23:00", "Tratamento Espiritual"]
 ];
+const ICONS = {"spark": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8M18.4 5.6l-2.8 2.8m-7.2 7.2-2.8 2.8\"/></svg>", "clock": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "down": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v16m-6-6 6 6 6-6\"/></svg>", "video": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"13\" height=\"14\" rx=\"3\"/><path d=\"m16 10 5-3v10l-5-3\"/></svg>", "arrow": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg>", "heart": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.8 8.6c0 4.2-8.8 9.9-8.8 9.9S3.2 12.8 3.2 8.6A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.2Z\"/></svg>", "people": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2\"/></svg>", "coffee": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Zm13 1h2a3 3 0 0 1 0 6h-2M7 3v3m5-3v3M3 22h17\"/></svg>", "food": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 3v6a3 3 0 0 0 6 0V3M8 3v18m12-18c-3 2-4 5-4 9h4m0-9v18\"/></svg>", "work": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"15\" rx=\"3\"/><path d=\"M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-11 0v2h4v-2\"/></svg>", "music": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l11-2v13M9 9l11-2\"/><ellipse cx=\"6\" cy=\"18\" rx=\"3\" ry=\"2.5\"/><ellipse cx=\"17\" cy=\"16\" rx=\"3\" ry=\"2.5\"/></svg>", "leaf": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 4c-8-1-15 2-15 9a6 6 0 0 0 6 6c7 0 10-7 9-15ZM4 21l11-11\"/></svg>"};
+const activityIcon = title => /Alegria Cristã/i.test(title)?"music":/Prece|Tratamento Espiritual/i.test(title)?"heart":/Almoço|Jantar/i.test(title)?"food":/Intervalo/i.test(title)?"coffee":/Comiss|CFT/i.test(title)?"work":"people";
 const $ = id => document.getElementById(id);
 const minutes = t => Number(t.slice(0,2))*60+Number(t.slice(3));
 const localDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-$('agenda').innerHTML = AGENDA.map(([start,end,title],i)=>`<article class="event" id="event-${i}"><div class="time"><strong>${start}</strong><span>até ${end}</span></div><div><span class="live-label">● Acontecendo agora</span><h3>${title}</h3></div></article>`).join('');
+$('agenda').innerHTML = AGENDA.map(([start,end,title],i)=>`<article class="event" id="event-${i}"><div class="time"><strong>${start}</strong><span>até ${end}</span></div><div class="event-icon">${ICONS[activityIcon(title)]}</div><div><span class="live-label">● Acontecendo agora</span><h3>${title}</h3></div></article>`).join('');
 let focus = null, lastKey = '';
 function update(){
   const d = new Date();
@@ -120,13 +176,13 @@ function update(){
   focus = ids[0] ?? null;
   $('now').dataset.state=state;
   $('jump').hidden=focus===null;
-  $('jump').textContent=live.length?'Ver na programação ↓':'Ver próxima atividade ↓';
+  $('jump-label').textContent=live.length?'Ver na programação':'Ver próxima atividade';
   const key=state+':'+ids.join(',');
   if(key!==lastKey){
     $('status').textContent=state==='live'?'Acontecendo agora':state==='future'?'A seguir':'Programação encerrada';
     $('current').innerHTML=ids.length?ids.map(i=>{
       const [start,end,title]=AGENDA[i];
-      return `<div class="current-item"><h2>${title}</h2><p>${start} – ${end}</p>${state==='live'?`<div class="progress" aria-hidden="true"><span id="progress-${i}"></span></div>`:''}</div>`;
+      return `<div class="current-item"><h2>${title}</h2><p>${ICONS.clock}${start} – ${end}</p>${state==='live'?`<div class="progress" aria-hidden="true"><span id="progress-${i}"></span></div>`:''}</div>`;
     }).join(''):'<div class="current-item"><h2>Até o próximo encontro!</h2><p>As atividades de sábado foram encerradas.</p></div>';
     lastKey=key;
   }
